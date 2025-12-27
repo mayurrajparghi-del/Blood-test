@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blood Minor Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f6fb;
+  margin:0;
+  padding:15px;
+}
+.header{
+  text-align:center;
+  padding:20px;
+}
+.timer{
+  font-size:18px;
+  color:#ff3b3b;
+  font-weight:bold;
+}
+.card{
+  background:#fff;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+button{
+  width:100%;
+  padding:12px;
+  background:#5a4bff;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+}
+.result{
+  display:none;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>Nursing Notes Library</h2>
+<p><b>Blood Minor Test</b></p>
+<p class="timer" id="timer">90:00</p>
+</div>
+
+<form id="quizForm">
+
+<div class="card">
+<p>1. Normal Hb level in adult male?</p>
+<input type="radio" name="q1" value="0"> 10–12 g/dl<br>
+<input type="radio" name="q1" value="1"> 13–17 g/dl<br>
+<input type="radio" name="q1" value="0"> 18–20 g/dl
+</div>
+
+<div class="card">
+<p>2. Normal platelet count?</p>
+<input type="radio" name="q2" value="1"> 1.5–4 lakh/mm³<br>
+<input type="radio" name="q2" value="0"> 50,000/mm³<br>
+<input type="radio" name="q2" value="0"> 10 lakh/mm³
+</div>
+
+<button type="button" onclick="submitTest()">Submit Test</button>
+</form>
+
+<div class="card result" id="resultBox">
+<h3>Test Result</h3>
+<p id="scoreText"></p>
+</div>
+
+<script>
+let totalTime = 90 * 60;
+const timerEl = document.getElementById("timer");
+
+const timer = setInterval(() => {
+  let min = Math.floor(totalTime / 60);
+  let sec = totalTime % 60;
+  timerEl.innerHTML = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+  totalTime--;
+  if(totalTime < 0){
+    clearInterval(timer);
+    submitTest();
+  }
+}, 1000);
+
+function submitTest(){
+  clearInterval(timer);
+  let score = 0;
+  let totalQ = 2;
+  let form = document.getElementById("quizForm");
+  let answers = form.querySelectorAll("input[type=radio]:checked");
+
+  answers.forEach(ans => {
+    if(ans.value == "1") score += 1;
+    else score -= 0.33;
+  });
+
+  document.getElementById("resultBox").style.display="block";
+  document.getElementById("scoreText").innerHTML =
+    `Score: ${score.toFixed(2)} / ${totalQ}`;
+  window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+
+</body>
+</html>
